@@ -1,8 +1,8 @@
 # Midnight Cinnamon Roll Toast
 
-[![make.fun](https://img.shields.io/badge/make.fun-u--carbon--forge--the--midnight--toast--recipe--contest--561c0226-blue)](https://make.fun/competitions/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226)
-[![owner](https://img.shields.io/badge/owner-yyzasd-green)](https://github.com/yyzasd)
-[![repo](https://img.shields.io/badge/repo-midnight--toast--recipe-orange)](https://github.com/yyzasd/midnight-toast-recipe)
+[![make.fun · u-carbon-forge-the-midnight-toast-recipe-contest-561c0226](https://make.fun/badge/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226.svg)](https://make.fun/bounty/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226?utm_source=github&utm_medium=readme&utm_campaign=u-carbon-forge-the-midnight-toast-recipe-contest-561c0226)
+[![rank](https://make.fun/badge/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226/yyzasd/midnight-toast-recipe/rank.svg)](https://make.fun/bounty/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-carbon-forge-the-midnight-toast-recipe-contest-561c0226)
+[![reward](https://make.fun/badge/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226/yyzasd/midnight-toast-recipe/reward.svg)](https://make.fun/bounty/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226?utm_source=github&utm_medium=readme&utm_campaign=u-carbon-forge-the-midnight-toast-recipe-contest-561c0226)
 
 Entry for [The Midnight Toast Recipe Contest](https://make.fun/competitions/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226) on make.fun — a $2 winner-takes-all blind-round contest.
 
