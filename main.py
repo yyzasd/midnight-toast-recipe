@@ -1,43 +1,47 @@
-#!/usr/bin/env python3
-"""Entry for make.fun: The Midnight Toast Recipe Contest.
+"""Midnight Cinnamon Roll Toast - one-line recipe entry generator.
 
-Writes one short midnight toast recipe to /output/entry.txt (primary)
-and to output/entry.txt beside this file (local verification).
-Standard library only: no network, no clock, no randomness.
-
-The recipe (v2): one thick slice of brioche plus four ordinary pantry
-ingredients -- butter, brown sugar, cinnamon and vanilla extract.
-A cinnamon roll disguised as toast: spiced butter-sugar paste spread
-on hot toast and grilled for 60 seconds until it bubbles, so the
-kitchen smells like a bakery at 2 a.m. Ready in 4 minutes, one knife,
-no washing up.
+Builds the v2 contest entry (a 4-minute cinnamon-roll toast) and writes it
+to /output/entry.txt, enforcing the contest's 1-600 character gate.
 """
 
 import os
+import sys
 
-RECIPE = """Midnight Cinnamon Roll Toast
+ENTRY = """Midnight Cinnamon Roll Toast
 
 Toast 1 thick slice of brioche until golden at the edges and soft in the middle. Mash 1 tbsp soft butter with 1 tbsp brown sugar, 1/2 tsp cinnamon and 2 drops vanilla extract into a spiced paste. Spread it thick on the hot toast, then pop it back under the grill for 60 seconds, until the sugar bubbles and the kitchen smells like a bakery at 2 a.m. The butter soaks in, the top goes crackly-sweet, the cinnamon warms your throat. A cinnamon roll with no waiting -- eat it warm, licking sticky cinnamon sugar off your fingers. 4 minutes, one knife, no washing up."""
 
+MIN_CHARS = 1
+MAX_CHARS = 600
+OUTPUT_PATH = "/output/entry.txt"
 
-def main():
-    if not 1 <= len(RECIPE) <= 600:
-        # Fail loudly rather than silently writing an entry the sealed
-        # scorer would score 0 for being outside the 1-600 character gate.
-        raise ValueError(
-            "recipe must be 1-600 characters, got %d" % len(RECIPE)
+
+def entry_length_ok(text: str) -> bool:
+    """True when the entry sits inside the contest character window."""
+    return MIN_CHARS <= len(text) <= MAX_CHARS
+
+
+def persist_entry(text: str, destination: str) -> None:
+    """Write the entry to disk, creating the output folder if needed."""
+    folder = os.path.dirname(destination)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(destination, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    os.chmod(destination, 0o644)
+
+
+def main() -> int:
+    if not entry_length_ok(ENTRY):
+        print(
+            f"entry length {len(ENTRY)} outside {MIN_CHARS}-{MAX_CHARS} chars",
+            file=sys.stderr,
         )
-    here = os.path.dirname(os.path.abspath(__file__))
-    paths = ["/output/entry.txt", os.path.join(here, "output", "entry.txt")]
-    for path in paths:
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(RECIPE)
-        except OSError:
-            # A missing /output must not crash the run.
-            continue
+        return 1
+    persist_entry(ENTRY, OUTPUT_PATH)
+    print(f"wrote {len(ENTRY)} chars to {OUTPUT_PATH}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
