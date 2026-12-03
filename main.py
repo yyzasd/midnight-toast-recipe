@@ -5,18 +5,19 @@ Writes one short midnight toast recipe to /output/entry.txt (primary)
 and to output/entry.txt beside this file (local verification).
 Standard library only: no network, no clock, no randomness.
 
-The recipe: one thick slice of white bread plus four ordinary pantry
-ingredients -- crunchy peanut butter, honey, chilli crisp and toasted
-sesame seeds. Sweet, salty, crunchy, with a slow chilli glow: the
-toast you actually crave at midnight, ready in 3 minutes with no pan
-and no special equipment.
+The recipe (v2): one thick slice of brioche plus four ordinary pantry
+ingredients -- butter, brown sugar, cinnamon and vanilla extract.
+A cinnamon roll disguised as toast: spiced butter-sugar paste spread
+on hot toast and grilled for 60 seconds until it bubbles, so the
+kitchen smells like a bakery at 2 a.m. Ready in 4 minutes, one knife,
+no washing up.
 """
 
 import os
 
-RECIPE = """Midnight Fire-Honey Peanut Toast
+RECIPE = """Midnight Cinnamon Roll Toast
 
-Toast 1 thick slice of white bread until deep golden, the edges crisp and the middle still soft. While it is still hot, spread 1 tbsp crunchy peanut butter edge to edge so it melts into the crumb. Drizzle 1 tsp honey in slow zigzags, then dot 1 tsp chilli crisp across the top -- the heat blooms on the warm peanut butter. Scatter 1 tsp toasted sesame seeds. Salty, sweet, crunchy, with a slow chilli glow. Eat at midnight, standing in the kitchen, still warm, honey on your fingers. Ready in 3 minutes, no pan, no mess."""
+Toast 1 thick slice of brioche until golden at the edges and soft in the middle. Mash 1 tbsp soft butter with 1 tbsp brown sugar, 1/2 tsp cinnamon and 2 drops vanilla extract into a spiced paste. Spread it thick on the hot toast, then pop it back under the grill for 60 seconds, until the sugar bubbles and the kitchen smells like a bakery at 2 a.m. The butter soaks in, the top goes crackly-sweet, the cinnamon warms your throat. A cinnamon roll with no waiting -- eat it warm, licking sticky cinnamon sugar off your fingers. 4 minutes, one knife, no washing up."""
 
 
 def main():
