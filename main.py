@@ -1,11 +1,14 @@
-"""Midnight Cinnamon Roll Toast - one-line recipe entry generator.
+"""Midnight Cinnamon Roll Toast - entry for The Midnight Toast Recipe Contest.
 
-Builds the v2 contest entry (a 4-minute cinnamon-roll toast) and writes it
-to /output/entry.txt, enforcing the contest's 1-600 character gate.
+Builds the contest entry (a 4-minute cinnamon-roll toast: ready in 4 minutes,
+one knife, no washing up) and writes it to /output/entry.txt, enforcing the
+contest's 1-600 character gate.
 """
 
 import os
 import sys
+
+DISH_NAME = "Midnight Cinnamon Roll Toast"
 
 ENTRY = """Midnight Cinnamon Roll Toast
 
@@ -32,6 +35,9 @@ def persist_entry(text: str, destination: str) -> None:
 
 
 def main() -> int:
+    if not ENTRY.startswith(DISH_NAME):
+        print(f"entry must open with the dish name {DISH_NAME!r}", file=sys.stderr)
+        return 1
     if not entry_length_ok(ENTRY):
         print(
             f"entry length {len(ENTRY)} outside {MIN_CHARS}-{MAX_CHARS} chars",
